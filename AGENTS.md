@@ -1,0 +1,12 @@
+# 時間の概念を表現する、ブラウザで動くアプリ
+## 技術要件
+- 言語はJavaScriptを使う
+- 表示はすべてPixiJSで描く。他の表示ライブラリは使わない
+- 現在時刻は毎回Dateから取得する
+- Live Serverで開いて動くこと
+## Gitの進め方
+- ブランチの操作はgit flowコマンドで行う
+- mainとdevelopに直接コミットしない
+- 機能はfeature start/finishで作る。finishには--no-ffを付ける
+- リリースはrelease start/finishで行う。タグは1.0.0の形にする
+- pushするときは、タグも送る
