@@ -1,4 +1,4 @@
-import { Application, Graphics, Text } from "pixi.js";
+import { Application, Container, Graphics, Rectangle, Text } from "pixi.js";
 
 const mountPoint = document.querySelector("#app");
 
@@ -37,10 +37,31 @@ const dateText = new Text({
     fontSize: 16,
   },
 });
+const metronomeButton = new Container();
+const metronomeButtonBackground = new Graphics()
+  .roundRect(-105, -22, 210, 44, 22)
+  .fill({ color: 0x1e293b })
+  .stroke({ color: 0x475569, width: 1 });
+const metronomeButtonText = new Text({
+  text: "メトロノームを開く",
+  style: {
+    fill: "#cbd5e1",
+    fontFamily: "system-ui, sans-serif",
+    fontSize: 15,
+  },
+});
 
 timeText.anchor.set(0.5);
 dateText.anchor.set(0.5);
-app.stage.addChild(clockFace, timeText, dateText);
+metronomeButtonText.anchor.set(0.5);
+metronomeButton.addChild(metronomeButtonBackground, metronomeButtonText);
+metronomeButton.eventMode = "static";
+metronomeButton.cursor = "pointer";
+metronomeButton.hitArea = new Rectangle(-105, -22, 210, 44);
+metronomeButton.on("pointertap", () => {
+  window.location.assign(`${import.meta.env.BASE_URL}src/metronome.html`);
+});
+app.stage.addChild(clockFace, timeText, dateText, metronomeButton);
 
 function resizeScene() {
   app.renderer.resize(window.innerWidth, window.innerHeight);
@@ -53,6 +74,7 @@ function resizeScene() {
   clockFace.position.set(centerX, centerY);
   timeText.position.set(centerX, centerY - 12);
   dateText.position.set(centerX, centerY + 40);
+  metronomeButton.position.set(centerX, Math.min(window.innerHeight - 36, centerY + radius + 42));
 }
 
 function updateTime() {
