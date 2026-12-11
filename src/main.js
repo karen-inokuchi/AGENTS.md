@@ -59,7 +59,7 @@ metronomeButton.eventMode = "static";
 metronomeButton.cursor = "pointer";
 metronomeButton.hitArea = new Rectangle(-105, -22, 210, 44);
 metronomeButton.on("pointertap", () => {
-  window.location.assign(`${import.meta.env.BASE_URL}src/metronome.html`);
+  window.location.assign(new URL("src/metronome.html", window.location.href).href);
 });
 app.stage.addChild(clockFace, timeText, dateText, metronomeButton);
 
